@@ -1,10 +1,12 @@
+from collections import defaultdict
+
+
 class Solution:
     def groupAnagrams(self, strs: List[str]) -> List[List[str]]:
-        hashmap = {}
+        hashmap = defaultdict(list)
         for s in strs:
-            key = "".join(sorted(s))
-            if key in hashmap:
-                hashmap[key].append(s)
-            else:
-                hashmap[key] = [s]
+            count = [0] * 26
+            for c in s:
+                count[ord(c) - ord("a")] += 1
+            hashmap[tuple(count)].append(s)
         return list(hashmap.values())
